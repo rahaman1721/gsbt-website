@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="assets/animated-banner.svg" width="100%" alt="GSBT Official Institutional Portal" />
+</div>
+
 # GSBT Official Institutional Web Portal
 
 [![Live Site](https://img.shields.io/badge/Live-gsbt.edu.in-2563eb?style=for-the-badge&logo=googlechrome&logoColor=white)](https://gsbt.edu.in/)
