@@ -111,8 +111,7 @@ As the **Frontend Developer & UI Engineer**, I was responsible for:
 
 </div>
 
-### 🔍 ATS Search Tags & Hiring Hashtags
-#WebDeveloper #FrontendEngineer #InformationArchitecture #HTML5 #JavaScript #ResponsiveUI #ChennaiJobs #MaduraiJobs #TamilNaduJobs #IndiaJobs #SingaporeJobs #DubaiJobs #ImmediateJoiner
+<!-- Technical & Role Keywords: WebDeveloper, FrontendEngineer, InformationArchitecture, HTML5, JavaScript, ResponsiveUI, ChennaiJobs, MaduraiJobs, TamilNaduJobs, IndiaJobs, SingaporeJobs, DubaiJobs, ImmediateJoiner -->
 
 <div align="center">
   <sub>Designed, Engineered & Security-Verified by Obaidhur Rahaman © 2026</sub>
