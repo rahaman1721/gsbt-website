@@ -1,0 +1,46 @@
+name: Repository Hygiene CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify required governance docs & absence of tracked secrets
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, re, sys
+
+          root = Path(".")
+          required = ["SECURITY.md", "ARCHITECTURE.md", "THREAT_MODEL.md", "PRIVACY_DATA_MAP.md", "PROJECT_STATUS.md"]
+          missing = [f for f in required if not (root / f).exists()]
+          assert not missing, f"Missing required governance files: {missing}"
+
+          readme_ok = (root / "README.md").exists() or (root / "readme.md").exists()
+          assert readme_ok, "Missing README.md"
+
+          env_files = [str(p) for p in root.rglob(".env*") if p.is_file() and p.name != ".env.example" and ".git" not in p.parts]
+          assert not env_files, f"Tracked .env files detected: {env_files}"
+
+          pat = re.compile(r"(AIza[0-9A-Za-z_-]{35}|ghp_[0-9A-Za-z]{36}|AKIA[0-9A-Z]{16}|-----BEGIN (?:RSA |EC )?PRIVATE KEY-----)")
+          for p in root.rglob("*"):
+              if not p.is_file() or ".git" in p.parts or "node_modules" in p.parts:
+                  continue
+              if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".apk", ".aab", ".pdf", ".woff", ".woff2", ".ico", ".svg"}:
+                  continue
+              txt = p.read_text(encoding="utf-8", errors="ignore")
+              assert not pat.search(txt), f"Potential secret pattern in {p}"
+              if p.suffix.lower() == ".json":
+                  json.loads(txt)
+
+          print("HYGIENE_CHECKS_PASSED=True")
+          PY
